@@ -17,7 +17,7 @@ public class ProductController {
     @Autowired
     ProductsService productsService;
     
-    @PostMapping
+    @PostMapping("/post")
     public Products postproduct(@RequestBody Products products){
         return productsService.save(products);
     }

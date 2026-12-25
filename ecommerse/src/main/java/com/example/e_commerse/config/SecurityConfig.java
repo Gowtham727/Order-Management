@@ -70,9 +70,9 @@ public class SecurityConfig {
                         .requestMatchers("/register", "/login", "/verify", "/logout").permitAll()
                         .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/products/**", "/api/products").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/products/**", "/api/products").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.PUT, "/api/products/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE, "/api/products/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/products/**", "/api/products").hasRole("USER")
+                        .requestMatchers(HttpMethod.PUT, "/api/products/**").hasRole("USER")
+                        .requestMatchers(HttpMethod.DELETE, "/api/products/**").hasRole("USER")
                         .requestMatchers("/api/orders/**", "/api/orders").authenticated()
                         .anyRequest().denyAll())
                 .addFilterBefore(new SessionAuthFilter(loginService), UsernamePasswordAuthenticationFilter.class);

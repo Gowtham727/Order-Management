@@ -12,6 +12,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class Products {
     @Id
+
     private String id;
     private String product_name;
     private double price;
